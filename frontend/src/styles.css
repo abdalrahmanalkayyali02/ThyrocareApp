@@ -1,3 +1,128 @@
-/* You can add global styles to this file, and also import other style files */
+/* "static" keeps every palette variable, so themes can point at them. */
+@import 'tailwindcss' theme(static);
 
-@import 'tailwindcss';
+/* Dark mode follows the "dark" class on <html> (see ColorModeService). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: #ffffff;
+  --font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Figtree', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Neutrals flip in dark mode, so slate-* and "surface" need no dark: variants. */
+:root.dark {
+  color-scheme: dark;
+  --color-surface: #111a2b;
+  --color-slate-50: #0a101d;
+  --color-slate-100: #1c2739;
+  --color-slate-200: #26334a;
+  --color-slate-300: #3a4a64;
+  --color-slate-400: #7b8aa3;
+  --color-slate-500: #93a1b8;
+  --color-slate-600: #aebacd;
+  --color-slate-700: #c6d0df;
+  --color-slate-800: #dde4ee;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  summary::-webkit-details-marker { display: none; }
+  body { @apply bg-slate-50 text-slate-900 font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display; }
+  a, button, summary { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-600; }
+}
+
+@layer components {
+  .btn-primary { @apply btn bg-teal-700 text-white hover:bg-teal-800; }
+  .btn-quiet { @apply btn border border-slate-300 bg-surface text-slate-800 hover:bg-slate-100; }
+  .btn-danger { @apply btn border border-red-300 bg-surface text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950; }
+  .field { @apply min-h-11 w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-base; }
+  .label { @apply flex flex-col gap-1 text-sm font-semibold text-slate-700; }
+  .card { @apply rounded-2xl border border-slate-200 bg-surface p-5 shadow-sm; }
+
+  .article { @apply max-w-[72ch] text-base leading-7 text-slate-700; overflow-wrap: anywhere; }
+  .article h2 { @apply mt-8 mb-3 text-2xl font-bold text-slate-900; }
+  .article strong { @apply font-semibold text-slate-900; }
+  .article h3 { @apply mt-6 mb-2 text-lg font-semibold text-slate-900; }
+  .article h4 { @apply mt-4 mb-2 font-semibold text-slate-900; }
+  .article p { @apply my-3; }
+  .article ul { @apply my-3 list-disc pl-5 marker:text-teal-600 dark:marker:text-teal-400; }
+  .article.lead { @apply rounded-2xl border border-slate-200 bg-surface p-5 text-lg leading-8 shadow-sm sm:p-7; max-width: none; }
+  .article.lead > :first-child { @apply mt-0; }
+  .article ol { @apply my-3 list-decimal pl-6; }
+  .article li { @apply my-1; }
+  .article a { @apply text-teal-700 dark:text-teal-300 underline underline-offset-2; }
+  .article blockquote { @apply my-5 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-1 text-slate-800 dark:bg-amber-950/50; }
+  .article img { @apply my-5 h-auto max-w-full rounded-xl; }
+  .article table { @apply my-5 block w-full overflow-x-auto text-left text-sm; }
+  .article th { @apply border border-slate-300 bg-teal-50 dark:bg-teal-950 px-3 py-2 font-semibold text-slate-900; }
+  .article td { @apply border border-slate-300 bg-surface px-3 py-2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Color themes, chosen in admin Settings. The UI is written in teal-*; a theme re-points it. */
+:root[data-theme='blue'] {
+  --color-teal-50: var(--color-blue-50);
+  --color-teal-100: var(--color-blue-100);
+  --color-teal-200: var(--color-blue-200);
+  --color-teal-300: var(--color-blue-300);
+  --color-teal-400: var(--color-blue-400);
+  --color-teal-500: var(--color-blue-500);
+  --color-teal-600: var(--color-blue-600);
+  --color-teal-700: var(--color-blue-700);
+  --color-teal-800: var(--color-blue-800);
+  --color-teal-900: var(--color-blue-900);
+  --color-teal-950: var(--color-blue-950);
+}
+:root[data-theme='indigo'] {
+  --color-teal-50: var(--color-indigo-50);
+  --color-teal-100: var(--color-indigo-100);
+  --color-teal-200: var(--color-indigo-200);
+  --color-teal-300: var(--color-indigo-300);
+  --color-teal-400: var(--color-indigo-400);
+  --color-teal-500: var(--color-indigo-500);
+  --color-teal-600: var(--color-indigo-600);
+  --color-teal-700: var(--color-indigo-700);
+  --color-teal-800: var(--color-indigo-800);
+  --color-teal-900: var(--color-indigo-900);
+  --color-teal-950: var(--color-indigo-950);
+}
+:root[data-theme='violet'] {
+  --color-teal-50: var(--color-violet-50);
+  --color-teal-100: var(--color-violet-100);
+  --color-teal-200: var(--color-violet-200);
+  --color-teal-300: var(--color-violet-300);
+  --color-teal-400: var(--color-violet-400);
+  --color-teal-500: var(--color-violet-500);
+  --color-teal-600: var(--color-violet-600);
+  --color-teal-700: var(--color-violet-700);
+  --color-teal-800: var(--color-violet-800);
+  --color-teal-900: var(--color-violet-900);
+  --color-teal-950: var(--color-violet-950);
+}
+:root[data-theme='emerald'] {
+  --color-teal-50: var(--color-emerald-50);
+  --color-teal-100: var(--color-emerald-100);
+  --color-teal-200: var(--color-emerald-200);
+  --color-teal-300: var(--color-emerald-300);
+  --color-teal-400: var(--color-emerald-400);
+  --color-teal-500: var(--color-emerald-500);
+  --color-teal-600: var(--color-emerald-600);
+  --color-teal-700: var(--color-emerald-700);
+  --color-teal-800: var(--color-emerald-800);
+  --color-teal-900: var(--color-emerald-900);
+  --color-teal-950: var(--color-emerald-950);
+}
+
+::highlight(search) { background-color: #fde68a; color: #0f172a; }
