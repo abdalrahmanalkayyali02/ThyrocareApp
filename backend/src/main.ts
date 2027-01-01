@@ -10,7 +10,9 @@ async function bootstrap() {
   });
   const config = app.get<ConfigService<Env, true>>(ConfigService);
   app.set('trust proxy', config.get('TRUST_PROXY_HOPS', { infer: true }));
-  app.enableCors({ origin: config.get('CORS_ORIGIN', { infer: true }).split(',') });
+  // CORS_ORIGIN is a comma-separated list, or "*" to allow every website.
+  const origin = config.get('CORS_ORIGIN', { infer: true });
+  app.enableCors({ origin: origin === '*' ? '*' : origin.split(',') });
   app.enableShutdownHooks();
   await app.listen(config.get('PORT', { infer: true }));
 }

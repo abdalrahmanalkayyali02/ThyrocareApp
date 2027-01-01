@@ -6,11 +6,18 @@ export interface AppConfig {
   siteUrl: string;
 }
 
+const PRODUCTION_API = 'https://thyrocare-api-8szl.onrender.com';
+
+/** Local development, including a phone on the same network, talks to port 3000 of the same host. */
+function apiBaseUrl(host = globalThis.location?.hostname || 'localhost'): string {
+  const local = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+  return local ? `http://${host}:3000` : PRODUCTION_API;
+}
+
 export const APP_CONFIG = new InjectionToken<AppConfig>('APP_CONFIG', {
   providedIn: 'root',
   factory: () => ({
-    // Same host as the page, so a phone on the same network reaches the API too.
-    apiBaseUrl: `http://${globalThis.location?.hostname || 'localhost'}:3000`,
+    apiBaseUrl: apiBaseUrl(),
     siteUrl: '',
   }),
 });
